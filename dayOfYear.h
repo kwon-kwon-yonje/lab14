@@ -9,6 +9,7 @@
 #pragma once
 #include <iostream>
 #include <cstdlib>
+#include "myException.h"
 
 namespace kwonyonje2649061
 {
@@ -21,18 +22,12 @@ namespace kwonyonje2649061
 	void testMonth() 
 	{
 		if (month < 1 || month > 12)
-		{
-			std::cout << "Invalid month\n";
-			std::exit(1);
-		}
+			throw myException{"Invalid month\n"};
 	}
 	void testDay()
 	{
 		if (day < 1 || day > daysInMonth[month])
-		{
-			std::cout << "Invalid day\n";
-			std::exit(1);
-		}
+			throw myException{"Invalid day\n"};
 	}
 	void updateDay()
 	{

@@ -21,10 +21,7 @@ namespace kwonyonje2649061
         void testYear()
         {
             if (year <= 0 )
-            {
-                std::cout<< "Invalid year\n";
-                std::exit(1);
-            }
+                throw myException{"Invalid year\n"};
         }
     public: 
         date( int y = 2026, int m = 1, int d = 1 ): dayOfYear{m,d}, year{y}{testYear();}
